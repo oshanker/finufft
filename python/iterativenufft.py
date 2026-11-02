@@ -4,19 +4,21 @@ import time
 from scipy.sparse.linalg import cg, LinearOperator
 
 # 1. Setup exact problem sizes (N = 120,000 points, K = 120,000 target modes)
-N = 1200000
-K_modes = 1200000  # Total frequency terms
+N = 400000
+K_modes = 398942  # Total frequency terms
 
 # Generate dummy scattered data scaled to [-pi, pi] for NUFFT compatibility
 np.random.seed(42)
 x_scattered = np.random.uniform(-np.pi, np.pi, size=N)
 
 # True complex signal + some random white noise
-true_signal = np.sin(x_scattered) + 0.5 * np.cos(5 * x_scattered)
-y_scattered = (true_signal ).astype(
-    np.complex128
-)
+def true_signal(x_scattered):
+   true_signal = np.sin(x_scattered) + 0.5 * np.cos(5 * x_scattered)
+   y_scattered = (true_signal )
+   return y_scattered
 
+y_scattered = true_signal(x_scattered).astype(
+    np.complex128)
 
 # 2. Define the Implicit Forward and Adjoint Operators
 # Forward operation: Given complex Fourier coefficients, evaluate at scattered points x (NUFFT Type 2)
@@ -54,7 +56,7 @@ b_vector = adjoint_nufft(y_scattered)
 print("Starting Iterative Conjugate Gradient solver...")
 # 'tol' controls precision, 'maxiter' keeps execution time bounded
 fourier_coefficients, info = cg(A_matrix_operator, b_vector, \
-                                rtol=1e-6, maxiter=1500)
+                                rtol=1e-5, maxiter=2500)
 
 if info == 0:
   print("Convergence successful!")
@@ -90,4 +92,5 @@ y_grid = y_grid_complex.real
 # Now you have perfect pairs: (x_grid[i], y_grid[i])
 print("First 5 grid coordinates (x):", x_grid[:5])
 print("First 5 fitted grid values (y):", y_grid[:5])
+print("First 5 evals at grid values :", true_signal(x_grid[:5]))
 
