@@ -1,3 +1,7 @@
+[finufft.nufft1d2](https://finufft.readthedocs.io/en/latest/python.html#module-finufft)
+
+https://finufft.readthedocs.io/en/latest/math.html#math
+
 Key characteristics:
 Input: irregular points 
 xj
