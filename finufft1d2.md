@@ -1,6 +1,7 @@
 [finufft.nufft1d2](https://finufft.readthedocs.io/en/latest/python.html#module-finufft)
 
 https://finufft.readthedocs.io/en/latest/math.html#math
+[Inverse 1D type 2 NUFFT: fitting a Fourier series to scattered samples](https://finufft.readthedocs.io/en/latest/tutorial/inv1d2.html#inverse-1d-type-2-nufft-fitting-a-fourier-series-to-scattered-samples)
 
 Key characteristics:
 Input: irregular points 
