@@ -1,3 +1,117 @@
+Rule of Thumb for Padding
+Minimum padding: At least one full Nyquist wavelength (half the sampling interval) on each side of your data extent. This ensures that the spreading kernel can capture all relevant frequency content without aliasing 
+
+Typical practice: Use 2–3× the Nyquist wavelength of padding on each side for robustness, especially if your data has sharp features or high‑frequency content.
+
+For 1D: If your data spans 
+x
+min
+ to 
+x
+max
+, choose a uniform grid from 
+x
+min
+−
+Δ
+x
+pad
+ to 
+x
+max
++
+Δ
+xpad
+, where 
+Δ
+x
+pad
+≥
+2
+π
+/
+k
+max
+ and 
+k
+max
+ is the highest wavenumber you care about.
+
+For 2D/3D: Apply the same padding in each dimension.
+
+How to Determine 
+kmax
+If you know the maximum physical frequency you want to resolve, compute 
+kmax
+
+=
+2
+π
+/
+λ
+min
+ (where 
+λ
+min
+ is the smallest wavelength of interest).
+
+If you don’t know it, you can estimate it from the smallest spacing in your data or from the highest frequency component in your signal.
+
+Practical Example
+Suppose your 1D data spans 
+0
+ to 
+10
+ m, and you want to resolve features down to 
+0.1
+ m:
+
+kmax
+= 2π
+/
+0.1
+ 
+m^−1
+
+≈
+62.83
+ 
+m^−1
+
+Nyquist wavelength = 
+0.1
+ m
+
+Choose padding 
+Δxpad
+≈
+0.2
+–
+0.3
+ m on each side.
+
+Uniform grid: 
+[
+−
+0.2
+,
+10.2
+]
+ m.
+
+Tips
+Too little padding → aliasing or loss of accuracy.
+
+Too much padding → wasted memory and slower computation.
+
+FINUFFT’s documentation and examples show that you can set the grid size explicitly; just ensure it covers your data plus the chosen padding 
+finufft.readthedocs.io
+
+.
+
+For type 1 transforms (Fourier coefficients), padding is mainly for accuracy; for type 2/3 (inverse transforms), it also affects the spatial support of the reconstructed field.
+
+In short: Pick a padding of at least one Nyquist wavelength, and often 2–3× that, based on your highest desired frequency. This ensures the spreading kernel in FINUFFT captures all relevant information without artifact
 This Python script solves an inverse Non-Uniform Fast Fourier Transform (NUFFT) problem to reconstruct a continuous signal on a regular grid from irregularly spaced sample points.
 It uses the finufft library combined with SciPy's Conjugate Gradient (cg) solver to find the Fourier coefficients that best fit the scattered data.
 Step-by-Step Breakdown
